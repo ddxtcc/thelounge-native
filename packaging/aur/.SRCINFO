@@ -30,7 +30,7 @@ pkgbase = lounge-native
 	depends = desktop-file-utils
 	optdepends = libnotify: desktop notifications
 	optdepends = xdg-utils: open links in the browser
-	source = lounge-native-1.1.12.tar.gz::https://github.com/ddxtcc/thelounge-native/archive/35a0cce3d50ce86a21fefa47618eb1bf436d34ef.tar.gz
-	sha256sums = 9dcf02168801a06f1ede5bc586cb383ff0655de85577e8af8e2a5f8d3c58a7e8
+	source = lounge-native-1.1.12.tar.gz::https://github.com/ddxtcc/thelounge-native/archive/f6cb42c3386215ea2a847c74bb305de25b19d4ab.tar.gz
+	sha256sums = 243fb965b54dc51cb0f84953a37c80251f723522f75306b5905ab25ab23cb057
 
 pkgname = lounge-native
