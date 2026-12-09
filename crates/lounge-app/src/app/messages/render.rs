@@ -163,7 +163,7 @@ impl LoungeApp {
             .on_mouse_down(
                 MouseButton::Left,
                 cx.listener(move |this, event: &gpui::MouseDownEvent, window, cx| {
-                    window.focus(&this.root_focus);
+                    window.focus(&this.root_focus, cx);
                     let index = this
                         .hovered_text
                         .filter(|(id, _)| *id == message_id)

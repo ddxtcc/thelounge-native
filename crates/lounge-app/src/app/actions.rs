@@ -589,7 +589,7 @@ impl LoungeApp {
 
     pub(super) fn focus_composer(&self, window: &mut Window, cx: &mut Context<Self>) {
         let handle = self.inputs.composer.read(cx).focus_handle(cx);
-        window.focus(&handle);
+        window.focus(&handle, cx);
     }
 
     pub(super) fn history_prev(&mut self, cx: &mut Context<Self>) {

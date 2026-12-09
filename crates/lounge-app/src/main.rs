@@ -14,7 +14,7 @@ use std::borrow::Cow;
 use std::sync::Arc;
 
 use gpui::{
-    App, AppContext, Application, AssetSource, Bounds, Result, SharedString, TitlebarOptions,
+    App, AppContext, AssetSource, Bounds, Result, SharedString, TaskExt, TitlebarOptions,
     WindowBounds, WindowOptions, point, px, size,
 };
 
@@ -62,13 +62,13 @@ fn main() {
         }
         return;
     }
-    Application::new()
+    gpui_platform::application()
         .with_assets(Assets)
         .with_http_client(Arc::new(http_client::BlockingHttpClient))
         .run(|cx: &mut App| {
             text_input::bind_keys(cx);
             let config = config::AppConfig::load();
-            let centered = || WindowBounds::centered(size(px(1150.), px(780.)), cx);
+            let centered = || WindowBounds::centered(None, size(px(1150.), px(780.)), cx);
             let bounds = match (
                 config.window_x,
                 config.window_y,
@@ -96,24 +96,22 @@ fn main() {
                 }
                 _ => centered(),
             };
-            let window = cx
-                .open_window(
-                    WindowOptions {
-                        window_bounds: Some(bounds),
-                        titlebar: Some(TitlebarOptions {
-                            title: Some("Lounge Native".into()),
-                            ..Default::default()
-                        }),
-                        app_id: Some("lounge-native".into()),
-                        window_min_size: Some(size(px(760.), px(480.))),
+            cx.open_window(
+                WindowOptions {
+                    window_bounds: Some(bounds),
+                    titlebar: Some(TitlebarOptions {
+                        title: Some("Lounge Native".into()),
                         ..Default::default()
-                    },
-                    |_, cx| cx.new(LoungeApp::new),
-                )
-                .expect("failed to open window");
+                    }),
+                    app_id: Some("lounge-native".into()),
+                    window_min_size: Some(size(px(760.), px(480.))),
+                    ..Default::default()
+                },
+                |_, cx| cx.new(LoungeApp::new),
+            )
+            .detach_and_log_err(cx);
             cx.activate(true);
-            cx.on_window_closed(|cx| cx.quit()).detach();
-            let _ = window;
+            cx.on_window_closed(|cx, _window_id| cx.quit()).detach();
         });
 }
 

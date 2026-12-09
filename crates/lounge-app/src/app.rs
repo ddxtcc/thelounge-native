@@ -908,7 +908,7 @@ impl LoungeApp {
         }
 
         let weak = cx.entity().downgrade();
-        cx.on_window_closed(move |cx| {
+        cx.on_window_closed(move |cx, _window_id| {
             let _ = weak.update(cx, |this, cx| {
                 if this.theme_editor.is_some() {
                     this.save_theme_editor(cx);

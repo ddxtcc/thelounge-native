@@ -85,7 +85,7 @@ impl LoungeApp {
                             cx.notify();
                         }
                     }))
-                    .on_scroll_wheel(cx.listener(|this, event: &gpui::ScrollWheelEvent, _, cx| {
+                    .on_scroll(cx.listener(|this, event: &gpui::ScrollEvent, _, cx| {
                         let delta = event.delta.pixel_delta(px(20.)).y;
                         let factor = if delta > px(0.) { 0.9 } else { 1.1 };
                         this.lightbox_zoom = (this.lightbox_zoom * factor).clamp(1.0, 5.0);

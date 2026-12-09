@@ -66,7 +66,7 @@ The directory also includes a `build-repo.sh` helper for publishing a signed pac
 
 ## Media playback
 
-The build requires Rust 1.96 or newer and GStreamer with its base, good, and bad
+The build requires Rust 1.100 or newer and GStreamer with its base, good, and bad
 plugins. On Arch Linux:
 
 ```sh
