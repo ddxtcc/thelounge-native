@@ -28,7 +28,7 @@ impl LoungeApp {
         self.nav_mode = true;
         self.pending_focus = false;
         self.focus_request = None;
-        window.focus(&self.root_focus);
+        window.focus(&self.root_focus, cx);
         cx.notify();
     }
 
@@ -268,11 +268,11 @@ impl LoungeApp {
                     return true;
                 }
                 "up" | "k" => {
-                    window.focus_prev();
+                    window.focus_prev(cx);
                     return true;
                 }
                 "down" | "j" => {
-                    window.focus_next();
+                    window.focus_next(cx);
                     return true;
                 }
                 _ => {}
@@ -302,11 +302,11 @@ impl LoungeApp {
         }
         match key.as_str() {
             "up" | "k" | "left" | "h" => {
-                window.focus_prev();
+                window.focus_prev(cx);
                 true
             }
             "down" | "j" | "right" | "l" => {
-                window.focus_next();
+                window.focus_next(cx);
                 true
             }
             _ => false,

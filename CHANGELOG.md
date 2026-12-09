@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.12 - 2026-12-09
+
+### Changed
+
+- Updated GPUI to 0.3.0, now published from its own repository. The platform backend is created with `gpui_platform::application()`, and Linux renders through wgpu instead of blade.
+- Vendored `gpui-video-player` 0.1.2 with GPUI 0.3 compatibility fixes; upstream still targets GPUI 0.2.
+- Renamed `ScrollWheelEvent`/`on_scroll_wheel` to `ScrollEvent`/`on_scroll`.
+- Raised the minimum Rust version to 1.100, as required by GPUI 0.3.
+
+### Removed
+
+- Dropped the vendored GPUI 0.2.2 fork and its local patches. The blade texture-upload fix no longer applies to the wgpu renderer, and the taffy float-literal warning is fixed upstream.
+
 ## 1.1.11 - 2026-11-15
 
 ### Fixed

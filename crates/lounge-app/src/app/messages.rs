@@ -102,7 +102,7 @@ impl LoungeApp {
                 self.pending_context = None;
             } else if let Some(context) = self.pending_context.take() {
                 self.message_context = Some(context);
-                window.focus(&self.root_focus);
+                window.focus(&self.root_focus, cx);
             } else {
                 self.toast("Message is not loaded.");
             }

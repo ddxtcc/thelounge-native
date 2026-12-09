@@ -9,6 +9,7 @@ impl LoungeApp {
         let Some(image) = item.entries().iter().find_map(|entry| match entry {
             gpui::ClipboardEntry::Image(image) => Some(image),
             gpui::ClipboardEntry::String(_) => None,
+            gpui::ClipboardEntry::ExternalPaths(_) => None,
         }) else {
             self.toast("Clipboard does not contain an image.");
             return;
@@ -21,6 +22,8 @@ impl LoungeApp {
             gpui::ImageFormat::Bmp => "bmp",
             gpui::ImageFormat::Tiff => "tiff",
             gpui::ImageFormat::Svg => "svg",
+            gpui::ImageFormat::Ico => "ico",
+            gpui::ImageFormat::Pnm => "pnm",
         };
         let temp = match tempfile::Builder::new()
             .prefix("lounge-native-clipboard-")

@@ -153,7 +153,6 @@ pub struct TextInput {
     line_height: f32,
 }
 
-#[derive(Clone)]
 struct InputLayout {
     lines: Vec<WrappedLine>,
     starts: Vec<usize>,
@@ -164,6 +163,21 @@ struct InputLayout {
     visible_start: usize,
     visible_end: usize,
     line_height: Pixels,
+}
+
+impl Default for InputLayout {
+    fn default() -> Self {
+        Self {
+            lines: Vec::new(),
+            starts: Vec::new(),
+            ends: Vec::new(),
+            row_offsets: Vec::new(),
+            bounds: Bounds::default(),
+            visible_start: 0,
+            visible_end: 0,
+            line_height: px(0.),
+        }
+    }
 }
 
 impl InputLayout {
@@ -670,7 +684,7 @@ impl TextInput {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        window.focus(&self.focus_handle);
+        window.focus(&self.focus_handle, cx);
         self.is_selecting = true;
         let offset = self.index_for_mouse_position(event.position);
         if event.click_count >= 3 {
@@ -730,11 +744,11 @@ impl TextInput {
             && !event.keystroke.modifiers.platform
         {
             if event.keystroke.modifiers.shift {
-                window.focus_prev();
+                window.focus_prev(cx);
             } else if self.tab_completion {
                 self.emit_action(InputAction::Tab, cx);
             } else {
-                window.focus_next();
+                window.focus_next(cx);
             }
             cx.stop_propagation();
         }

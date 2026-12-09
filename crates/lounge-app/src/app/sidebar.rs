@@ -375,15 +375,13 @@ impl LoungeApp {
             .flex_col()
             .bg(theme.sidebar)
             .when(self.config.features.wheel_channel_switch, |this| {
-                this.on_scroll_wheel(cx.listener(
-                    |this, event: &gpui::ScrollWheelEvent, window, cx| {
-                        let delta = event.delta.pixel_delta(px(20.)).y;
-                        if delta != px(0.) {
-                            let direction = if delta > px(0.) { 1 } else { -1 };
-                            this.cycle_channel(direction, window, cx);
-                        }
-                    },
-                ))
+                this.on_scroll(cx.listener(|this, event: &gpui::ScrollEvent, window, cx| {
+                    let delta = event.delta.pixel_delta(px(20.)).y;
+                    if delta != px(0.) {
+                        let direction = if delta > px(0.) { 1 } else { -1 };
+                        this.cycle_channel(direction, window, cx);
+                    }
+                }))
             })
             .border_r_1()
             .border_color(theme.border)

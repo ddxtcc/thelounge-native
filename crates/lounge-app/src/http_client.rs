@@ -1,16 +1,13 @@
 use std::time::Duration;
 
+use anyhow::Result;
 use futures::channel::oneshot;
-use gpui::http_client::{AsyncBody, HttpClient, Request, Response, Result, http};
+use gpui::http_client::{AsyncBody, HttpClient, Request, Response, http};
 use http::HeaderValue;
 
 pub struct BlockingHttpClient;
 
 impl HttpClient for BlockingHttpClient {
-    fn type_name(&self) -> &'static str {
-        "BlockingHttpClient"
-    }
-
     fn user_agent(&self) -> Option<&HeaderValue> {
         None
     }

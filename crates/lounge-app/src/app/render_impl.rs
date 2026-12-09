@@ -190,11 +190,11 @@ impl Render for LoungeApp {
         }
         if overlay_open && !self.last_overlay_open {
             self.overlay_return_focus = window.focused(cx);
-            window.focus(&self.root_focus);
+            window.focus(&self.root_focus, cx);
         }
         if !overlay_open && self.last_overlay_open {
             if let Some(handle) = self.overlay_return_focus.take() {
-                window.focus(&handle);
+                window.focus(&handle, cx);
                 self.pending_focus = false;
             } else {
                 self.pending_focus = true;
@@ -206,18 +206,18 @@ impl Render for LoungeApp {
             self.pending_focus = false;
             if let Some(input) = self.input_for_role(role) {
                 let handle = input.read(cx).focus_handle(cx);
-                window.focus(&handle);
+                window.focus(&handle, cx);
             }
         } else if self.focus_root_request {
             self.focus_root_request = false;
-            window.focus(&self.root_focus);
+            window.focus(&self.root_focus, cx);
         } else if self.pending_focus {
             self.pending_focus = false;
             if matches!(self.route, Route::Chat) {
                 self.focus_composer(window, cx);
             } else {
                 let handle = self.inputs.login_server.read(cx).focus_handle(cx);
-                window.focus(&handle);
+                window.focus(&handle, cx);
             }
         }
 
@@ -225,7 +225,7 @@ impl Render for LoungeApp {
             self.pending_focus = false;
             self.focus_request = None;
             self.focus_root_request = false;
-            window.focus(&self.root_focus);
+            window.focus(&self.root_focus, cx);
         }
 
         self.window_active = window.is_window_active();
@@ -276,9 +276,9 @@ impl Render for LoungeApp {
                     && !event.keystroke.modifiers.platform
                 {
                     if event.keystroke.modifiers.shift {
-                        window.focus_prev();
+                        window.focus_prev(cx);
                     } else {
-                        window.focus_next();
+                        window.focus_next(cx);
                     }
                     cx.stop_propagation();
                     return;
@@ -547,7 +547,7 @@ impl Render for LoungeApp {
         }
         if self.settings_refocus && self.settings_open {
             self.settings_refocus = false;
-            window.focus(&self.settings_first_focus);
+            window.focus(&self.settings_first_focus, cx);
         }
 
         if let Some(toast) = &self.toast {

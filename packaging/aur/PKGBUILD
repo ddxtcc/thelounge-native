@@ -1,6 +1,6 @@
 # Maintainer: Lounge Native contributors <noreply@example.com>
 pkgname=lounge-native
-pkgver=1.1.11
+pkgver=1.1.12
 pkgrel=1
 _commit=35a0cce3d50ce86a21fefa47618eb1bf436d34ef
 pkgdesc="Native IRC client for The Lounge"
